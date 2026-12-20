@@ -1283,6 +1283,32 @@
     }
 
     setLang(state.lang || 'so');
-  </script>
+  </script><div class="sf-app-bar" role="region" aria-label="App actions">
+  <button type="button" class="sf-app-btn" onclick="sfRefreshApp()">Cusboonaysii</button>
+  <button type="button" class="sf-app-btn" onclick="sfOpenSaved()">Xulashada</button>
+  <button type="button" class="sf-app-btn" onclick="sfShareApp()">La Wadaag</button>
+  <a class="sf-app-btn sf-app-btn--primary" href="https://wa.me/252772422209" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+  function sfRefreshApp() {
+    window.location.reload();
+  }
+  function sfOpenSaved() {
+    const savedTab = document.getElementById("tab-saved");
+    if (savedTab) savedTab.click();
+  }
+  async function sfShareApp() {
+    const shareData = {
+      title: "SuuqFuran",
+      url: "https://mohanraid0-cloud.github.io/SuuqFuran/"
+    };
+    if (navigator.share) {
+      try { await navigator.share(shareData); } catch (_) {}
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(shareData.url);
+    }
+  }
+</script>
 </body>
 </html>
