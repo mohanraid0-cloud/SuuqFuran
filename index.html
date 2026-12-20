@@ -341,8 +341,39 @@
     @media print {
       header, .tabs, .search-row, .filter-drawer, .bottom-bar, .no-print { display: none !important; }
       body { background: #fff; padding: 0; }
-    }
-  </style>
+  .sf-app-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--card, #ffffff);
+  border-top: 1px solid var(--border, #e5e7eb);
+}
+.sf-app-btn {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 10px;
+  background: var(--bg, #f6f7f9);
+  color: var(--text, #111827);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sf-app-btn--primary {
+  background: var(--accent, #0f766e);
+  border-color: var(--accent, #0f766e);
+  color: #ffffff;
+  }
+</style>     
 </head>
 <body>
   <header>
