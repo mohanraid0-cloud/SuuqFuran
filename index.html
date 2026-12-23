@@ -1314,13 +1314,28 @@
     }
 
     setLang(state.lang || 'so');
-  </script><div class="sf-app-bar" role="region" aria-label="App actions">
-  <button type="button" class="sf-app-btn" onclick="sfRefreshApp()">Cusboonaysii</button>
-  <button type="button" class="sf-app-btn" onclick="sfOpenSaved()">Xulashada</button>
-  <button type="button" class="sf-app-btn" onclick="sfShareApp()">La Wadaag</button>
-  <a class="sf-app-btn sf-app-btn--primary" href="https://wa.me/252772422209" target="_blank" rel="noopener">WhatsApp</a>
-</div>
-
+  </script><nav class="sf-bottom-nav" aria-label="SuuqFuran navigation">
+  <button class="sf-nav-btn is-active" type="button" data-tab="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3 10.6V21h6.5v-6h5v6H21V10.6L12 3.2z"/></svg>
+    <span>Home</span>
+  </button>
+  <button class="sf-nav-btn" type="button" data-tab="categories">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><polygon points="15.5,8.5 13.4,13.4 8.5,15.5 10.6,10.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span>Categories</span>
+  </button>
+  <button class="sf-nav-btn" type="button" data-tab="account">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    <span>Account</span>
+  </button>
+  <button class="sf-nav-btn" type="button" data-tab="cart">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/><path d="M3 5h2.6l2.2 10.2h10.4L20.5 8H7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Cart</span>
+  </button>
+  <button class="sf-nav-btn" type="button" data-tab="profile">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 19.5c1.4-3 3.8-4.5 6.5-4.5s5.1 1.5 6.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Profile</span>
+  </button>
+</nav>
 <script>
   function sfRefreshApp() {
     window.location.reload();
