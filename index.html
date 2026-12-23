@@ -1355,6 +1355,19 @@
       await navigator.clipboard.writeText(shareData.url);
     }
   }
-</script>
+</script>document.querySelectorAll('.sf-nav-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sf-nav-btn').forEach((b) => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+
+    const tab = btn.dataset.tab;
+    if (tab === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (tab === 'categories') document.querySelector('#categories, .categories')?.scrollIntoView({ behavior: 'smooth' });
+    if (tab === 'account') document.querySelector('#account, .account')?.scrollIntoView({ behavior: 'smooth' });
+    if (tab === 'cart') document.querySelector('#cart, .cart')?.scrollIntoView({ behavior: 'smooth' });
+    if (tab === 'profile') document.querySelector('#profile, .profile')?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script)
 </body>
 </html>
