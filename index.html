@@ -940,7 +940,7 @@ nav.sf-bottom-nav .sf-nav-btn.is-active {
   '</svg>'
 );
 const imgSrc = item.img || fallbackImg;
-      return`
+      return
         <article class="card ${item.vip ? 'vip-card' : ''}" onclick="openDetail('${item.id}')">
           <div class="thumb-wrap">
             <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(item.title)}" loading="lazy" />
