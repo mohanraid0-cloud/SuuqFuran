@@ -1397,19 +1397,31 @@ nav.sf-bottom-nav .sf-nav-btn.is-active {
       await navigator.clipboard.writeText(shareData.url);
     }
   }
-document.querySelectorAll('.sf-nav-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.sf-nav-btn').forEach((b) => b.classList.remove('is-active'));
-    btn.classList.add('is-active');
 
-    const tab = btn.dataset.tab;
-    if (tab === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (tab === 'categories') document.querySelector('#categories, .categories')?.scrollIntoView({ behavior: 'smooth' });
-    if (tab === 'account') document.querySelector('#account, .account')?.scrollIntoView({ behavior: 'smooth' });
-    if (tab === 'cart') document.querySelector('#cart, .cart')?.scrollIntoView({ behavior: 'smooth' });
-    if (tab === 'profile') document.querySelector('#profile, .profile')?.scrollIntoView({ behavior: 'smooth' });
+  document.querySelectorAll('.sf-nav-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sf-nav-btn').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      const tab = btn.dataset.tab;
+      if (tab === 'home') {
+        document.getElementById('tab-market')?.click();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (tab === 'categories') {
+        document.querySelector('#categories, .categories, .tabs')?.scrollIntoView({ behavior: 'smooth' });
+      }
+      if (tab === 'account') {
+        document.getElementById('tab-mine')?.click();
+      }
+      if (tab === 'cart') {
+        document.getElementById('tab-orders')?.click();
+      }
+      if (tab === 'profile') {
+        document.getElementById('tab-saved')?.click();
+      }
+    });
   });
-});
 </script>
 </body>
 </html>
