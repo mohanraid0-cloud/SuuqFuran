@@ -1400,8 +1400,14 @@ nav.sf-bottom-nav .sf-nav-btn.is-active {
 
   document.querySelectorAll('.sf-nav-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.sf-nav-btn').forEach((b) => b.classList.remove('is-active'));
+      document.querySelectorAll('.sf-nav-btn').forEach((b) => {
+        b.classList.remove('is-active');
+        b.style.color = '#6b7280';
+        b.style.fontWeight = '400';
+      });
       btn.classList.add('is-active');
+      btn.style.color = '#0f766e';
+      btn.style.fontWeight = '600';
 
       const tab = btn.dataset.tab;
       if (tab === 'home') {
@@ -1422,6 +1428,7 @@ nav.sf-bottom-nav .sf-nav-btn.is-active {
       }
     });
   });
+
 </script>
 </body>
 </html>
