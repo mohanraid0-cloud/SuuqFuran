@@ -933,8 +933,13 @@ nav.sf-bottom-nav .sf-nav-btn.is-active {
       const condClass = item.cond === 'new' ? 'tag-cond-new' : 'tag-cond-used';
       const condLabel = item.cond === 'new' ? t('condNew') : t('condUsed');
       const r = getAvgRating(item.id);
-      const imgSrc = item.img || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=60';
-      return `
+      `const fallbackImg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">' +
+  '<rect width="600" height="360" fill="#eef2f7"/>' +
+  '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6b7280" font-family="Arial,sans-serif" font-size="22">SuuqFuran</text>' +
+  '</svg>'
+);
+const imgSrc = item.img || fallbackImg;
         <article class="card ${item.vip ? 'vip-card' : ''}" onclick="openDetail('${item.id}')">
           <div class="thumb-wrap">
             <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(item.title)}" loading="lazy" />
