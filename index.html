@@ -694,7 +694,12 @@ nav.sf-bottom-nav .sf-nav-btn.is-active {
             <input id="pImg" type="text" placeholder="https://..." />
           </div>
           <div class="full">
-            <label data-i18n="desc">Faahfaahin</label>
+  <label for="itemPhotoFile">Sawirka Alaabta</label>
+  <input type="file" id="itemPhotoFile" accept="image/*" />
+  <input type="hidden" id="itemImgData" />
+  <img id="itemPhotoPreview" alt="Preview" style="display:none;max-width:220px;margin-top:8px;border-radius:8px;" />
+</div>
+   <label data-i18n="desc">Faahfaahin</label>
             <textarea id="pDesc" rows="2" placeholder="Faahfaahin kooban..."></textarea>
           </div>
           <div class="full">
