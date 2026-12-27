@@ -942,6 +942,16 @@ nav.sf-bottom-nav .sf-nav-btn.is-active {
 const imgSrc = item.img || fallbackImg;
       return
         <article class="card ${item.vip ? 'vip-card' : ''}" onclick="openDetail('${item.id}')">
+         <div class="thumb-wrap">
+  <img
+    src="${escapeAttr(imgSrc)}"
+    alt="${escapeAttr(item.title)}"
+    loading="lazy"
+    onerror="this.onerror=null;this.src='${escapeAttr(fallbackImg)}';"
+  />
+  <span class="tag ${condClass}">${condLabel}</span>
+  ${item.vip ? `<span class="tag tag-vip">★ VIP</span>` : ''}
+</div>
           <div class="thumb-wrap">
             <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(item.title)}" loading="lazy" />
             <span class="tag ${condClass}">${condLabel}</span>
