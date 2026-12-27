@@ -1198,6 +1198,11 @@ const img = uploadedImg || urlImg || '';
       });
       saveState();
       e.target.reset();
+   if (document.getElementById('itemImgData')) document.getElementById('itemImgData').value = '';
+if (document.getElementById('itemPhotoPreview')) {
+  document.getElementById('itemPhotoPreview').src = '';
+  document.getElementById('itemPhotoPreview').style.display = 'none';
+}
       closeModal('postModal');
       renderAll();
     }
